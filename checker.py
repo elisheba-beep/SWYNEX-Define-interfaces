@@ -11,10 +11,10 @@ import re
 import sys
 from datetime import datetime
 
-
+# ---- Rules from interface-spec.md ----
 REQUIRED_FIELDS = ["sample_id", "timestamp", "sensor", "value", "threshold", "status"]
 
-SENSOR_RANGES = {            
+SENSOR_RANGES = {            # sensor: (min, max, unit)
     "voltage": (0, 100, "V"),
     "current": (0, 100, "mA"),
     "temperature": (-40, 125, "C"),
@@ -29,14 +29,14 @@ def check_record(row, seen_ids):
     """Return a list of problems with one record. Empty list = valid."""
     problems = []
 
-
+    # Rule: every field is required and must not be empty
     for field in REQUIRED_FIELDS:
         if (row.get(field) or "").strip() == "":
             problems.append(f"missing {field}")
     if problems:
-        return problems 
+        return problems  # can't check the other rules without all fields
 
-
+    # Rule: sample_id is SAMPLE- + 4 digits, and unique
     sample_id = row["sample_id"]
     if not re.fullmatch(SAMPLE_ID_PATTERN, sample_id) or sample_id == "SAMPLE-0000":
         problems.append(f"sample_id '{sample_id}' is not SAMPLE-0001 to SAMPLE-9999")
@@ -44,18 +44,18 @@ def check_record(row, seen_ids):
         problems.append(f"sample_id '{sample_id}' is a duplicate")
     seen_ids.add(sample_id)
 
-
+    # Rule: timestamp is ISO 8601 UTC and a real date/time
     try:
         datetime.strptime(row["timestamp"], "%Y-%m-%dT%H:%M:%SZ")
     except ValueError:
         problems.append(f"timestamp '{row['timestamp']}' is not a valid YYYY-MM-DDTHH:MM:SSZ date/time")
 
-  
+    # Rule: sensor is one of the three (lowercase, exact)
     sensor = row["sensor"]
     if sensor not in SENSOR_RANGES:
         problems.append(f"sensor '{sensor}' is not voltage, current or temperature")
 
-
+    # Rule: value and threshold are whole numbers within the sensor's range
     for field in ["value", "threshold"]:
         text = row[field]
         if not re.fullmatch(r"-?\d+", text):
@@ -66,7 +66,7 @@ def check_record(row, seen_ids):
             if not (low <= number <= high):
                 problems.append(f"{field} {number} {unit} is outside {sensor} range {low} to {high} {unit}")
 
-
+    # Rule: status is one of the three (lowercase, exact)
     if row["status"] not in ALLOWED_STATUS:
         problems.append(f"status '{row['status']}' is not open, pending or closed")
 
@@ -83,7 +83,7 @@ def main():
     with open(path, newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
 
-
+        # Rule: the file must have a header with all six fields
         if reader.fieldnames is None:
             print("REJECTED FILE: file is empty (no header, no records)")
             sys.exit(1)

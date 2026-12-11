@@ -9,7 +9,7 @@ Swynex Embedded Systems Internship, Curriculum V2, simulated sensor monitor proj
 ## Folder contents
 
 ```
-swynex-task01/
+SWYNEX-Define-interfaces/
 ├── README.md                  This report
 ├── interface-spec.md          Main deliverable: the interface spec
 ├── checker.py                 Script that checks records against the spec
@@ -31,7 +31,7 @@ swynex-task01/
 
 ## How to reproduce
 
-From the `swynex-task01` folder:
+From the `SWYNEX-Define-interfaces` folder:
 
 ```
 python3 checker.py inputs/practice-data.csv > outputs/test-log.txt

@@ -1,0 +1,32 @@
+Checking: inputs/practice-data.csv
+VALID     SAMPLE-0001
+VALID     SAMPLE-0002
+VALID     SAMPLE-0003
+VALID     SAMPLE-0004
+VALID     SAMPLE-0005
+VALID     SAMPLE-0006
+VALID     SAMPLE-0007
+VALID     SAMPLE-0008
+VALID     SAMPLE-0009
+VALID     SAMPLE-0010
+VALID     SAMPLE-0011
+VALID     SAMPLE-0012
+VALID     SAMPLE-0013
+VALID     SAMPLE-0014
+VALID     SAMPLE-0015
+VALID     SAMPLE-0016
+VALID     SAMPLE-0017
+VALID     SAMPLE-0018
+VALID     SAMPLE-0019
+VALID     SAMPLE-0020
+VALID     SAMPLE-0021
+VALID     SAMPLE-0022
+VALID     SAMPLE-0023
+VALID     SAMPLE-0024
+Summary: 24 valid, 0 rejected, 24 total
+Checking: inputs/test-missing.csv
+REJECTED  SAMPLE-0025: missing value
+Summary: 0 valid, 1 rejected, 1 total
+Checking: inputs/test-invalid.csv
+REJECTED  SAMPLE-0026: value 150 C is outside temperature range -40 to 125 C
+Summary: 0 valid, 1 rejected, 1 total

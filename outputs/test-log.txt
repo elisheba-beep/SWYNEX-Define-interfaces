@@ -24,9 +24,9 @@ VALID     SAMPLE-0022
 VALID     SAMPLE-0023
 VALID     SAMPLE-0024
 Summary: 24 valid, 0 rejected, 24 total
-Checking: inputs/test-missing.csv
+Checking: inputs/synthetic-test-missing.csv
 REJECTED  SAMPLE-0025: missing value
 Summary: 0 valid, 1 rejected, 1 total
-Checking: inputs/test-invalid.csv
+Checking: inputs/synthetic-test-invalid.csv
 REJECTED  SAMPLE-0026: value 150 C is outside temperature range -40 to 125 C
 Summary: 0 valid, 1 rejected, 1 total
